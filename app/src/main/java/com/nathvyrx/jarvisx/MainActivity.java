@@ -42,7 +42,7 @@ public class MainActivity extends Activity {
         subtitle.setGravity(Gravity.CENTER);
         root.addView(subtitle);
 
-        View reactor = new ReactorView();
+        View reactor = new ReactorView(this);
         LinearLayout.LayoutParams reactorParams =
                 new LinearLayout.LayoutParams(280, 280);
         reactorParams.topMargin = 36;
@@ -85,8 +85,8 @@ public class MainActivity extends Activity {
     private static class ReactorView extends View {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-        ReactorView() {
-            super(null);
+        ReactorView(android.content.Context context) {
+            super(context);
         }
 
         @Override
